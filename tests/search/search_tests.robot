@@ -1,10 +1,14 @@
 *** Settings ***
-Documentation     Template for Search tests
+Documentation     Search tests for MoRent
 Resource          ../../resources/keywords.robot
-Resource          ../../resources/locators.robot
+
+Suite Setup       Open MoRent
+Suite Teardown    Close MoRent
 
 *** Test Cases ***
-Search Test Template
-    [Documentation]    Placeholder for search test
-    [Tags]    search
-    Log    Implement search test here
+Search Cars By Location And Dates
+    ${location}=     Get Default Location
+    ${start_date}=   Get Future Date    10
+    ${end_date}=     Get Future Date    20
+    Validate Date Order    ${start_date}    ${end_date}
+    Search Cars    ${location}    ${start_date}    ${end_date}
