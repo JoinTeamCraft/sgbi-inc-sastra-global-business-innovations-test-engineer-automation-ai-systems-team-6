@@ -1,12 +1,28 @@
+import time
+import uuid
+
 class DataGenerator:
     """
-    Template for data generation library.
+    Data generation utilities for tests.
     """
 
+    ROBOT_LIBRARY_SCOPE = "GLOBAL"
+
     def generate_random_email(self):
-        """Placeholder for email generation."""
-        pass
+        token = uuid.uuid4().hex[:8]
+        return f"doe+clerk_test@example.com"
 
     def generate_random_username(self):
-        """Placeholder for username generation."""
-        pass
+        token = uuid.uuid4().hex[:8]
+        return f"AutoRobot"
+
+
+_GENERATOR = DataGenerator()
+
+
+def generate_random_email():
+    return _GENERATOR.generate_random_email()
+
+
+def generate_random_username():
+    return _GENERATOR.generate_random_username()

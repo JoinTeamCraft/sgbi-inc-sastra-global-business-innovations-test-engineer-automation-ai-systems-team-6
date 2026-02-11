@@ -1,10 +1,17 @@
 *** Settings ***
-Documentation     Template for Auth tests
+Documentation     Auth tests for MoRent
 Resource          ../../resources/keywords.robot
-Resource          ../../resources/locators.robot
+
+Suite Setup       Open MoRent
+Suite Teardown    Close MoRent
 
 *** Test Cases ***
-Login Test Template
-    [Documentation]    Placeholder for login test
-    [Tags]    auth
-    Log    Implement login test here
+Register New User
+    ${email}    ${password}=    Register New User
+    Set Suite Variable    ${REGISTERED_EMAIL}    ${email} 
+    Set Suite Variable    ${REGISTERED_PASSWORD}    ${password}  
+
+Login With Registered User
+    ${email}=       Get Test Email
+    ${password}=    Get Test Password
+    Login With Credentials    ${email}    ${password}
